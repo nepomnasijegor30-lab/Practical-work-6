@@ -96,6 +96,13 @@ def task_15(matrix):
 
 # Функция 17. Сортировка каждого столбца
 def task_17(matrix):
+    if not matrix or not matrix[0]:
+        print("Матрица пустая!")
+        return matrix
+
+    if any(len(row) != len(matrix[0]) for row in matrix):
+        print("Строки матрицы должны иметь одинаковую длину.")
+        return matrix
     result = [row[:] for row in matrix]
     rows = len(result)
     cols = len(result[0])
