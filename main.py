@@ -118,6 +118,13 @@ def task_17(matrix):
 
 # Функция 27. Удаление столбца с максимальным элементом
 def task_27(matrix):
+    if not matrix or not matrix[0]:
+        print("Матрица пустая!")
+        return matrix
+
+    if any(len(row) != len(matrix[0]) for row in matrix):
+        print("Строки матрицы должны иметь одинаковую длину.")
+        return matrix
     max_value = max(max(row) for row in matrix)
 
     for i in range(len(matrix)):
