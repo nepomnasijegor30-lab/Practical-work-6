@@ -56,6 +56,9 @@ def create_random(rows, cols):
 
 # Функция 7. Главная и побочная диагонали
 def task_7(matrix):
+    if not matrix:
+        print('Матрица пустая')
+        return
     rows = len(matrix)
     cols = len(matrix[0])
 
@@ -74,6 +77,13 @@ def task_7(matrix):
 
 # Функция 15. Вычитание последней строки
 def task_15(matrix):
+    if not matrix or len(matrix) < 2:
+        print("Для выполнения задания нужно минимум 2 строки.")
+        return matrix
+
+    if any(len(row) != len(matrix[-1]) for row in matrix):
+        print("Все строки должны иметь одинаковое количество элементов.")
+        return matrix
     result = [row[:] for row in matrix]
     last_row = matrix[-1]
 
@@ -86,6 +96,13 @@ def task_15(matrix):
 
 # Функция 17. Сортировка каждого столбца
 def task_17(matrix):
+    if not matrix or not matrix[0]:
+        print("Матрица пустая!")
+        return matrix
+
+    if any(len(row) != len(matrix[0]) for row in matrix):
+        print("Строки матрицы должны иметь одинаковую длину.")
+        return matrix
     result = [row[:] for row in matrix]
     rows = len(result)
     cols = len(result[0])
@@ -101,6 +118,13 @@ def task_17(matrix):
 
 # Функция 27. Удаление столбца с максимальным элементом
 def task_27(matrix):
+    if not matrix or not matrix[0]:
+        print("Матрица пустая!")
+        return matrix
+
+    if any(len(row) != len(matrix[0]) for row in matrix):
+        print("Строки матрицы должны иметь одинаковую длину.")
+        return matrix
     max_value = max(max(row) for row in matrix)
 
     for i in range(len(matrix)):
@@ -119,6 +143,13 @@ def task_27(matrix):
 
 # Функция 29. Замена элементов суммой первой строки
 def task_29(matrix):
+    if not matrix or not matrix[0]:
+        print("Матрица пустая!")
+        return matrix
+
+    if any(len(row) != len(matrix[0]) for row in matrix):
+        print("Строки матрицы должны иметь одинаковую длину.")
+        return matrix
     result = [row[:] for row in matrix]
     total = sum(matrix[0])
 
