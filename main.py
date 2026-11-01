@@ -77,6 +77,13 @@ def task_7(matrix):
 
 # Функция 15. Вычитание последней строки
 def task_15(matrix):
+    if not matrix or len(matrix) < 2:
+        print("Для выполнения задания нужно минимум 2 строки.")
+        return matrix
+
+    if any(len(row) != len(matrix[-1]) for row in matrix):
+        print("Все строки должны иметь одинаковое количество элементов.")
+        return matrix
     result = [row[:] for row in matrix]
     last_row = matrix[-1]
 
