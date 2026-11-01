@@ -56,6 +56,9 @@ def create_random(rows, cols):
 
 # Функция 7. Главная и побочная диагонали
 def task_7(matrix):
+    if not matrix:
+        print('Матрица пустая')
+        return
     rows = len(matrix)
     cols = len(matrix[0])
 
