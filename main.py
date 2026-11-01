@@ -143,6 +143,13 @@ def task_27(matrix):
 
 # Функция 29. Замена элементов суммой первой строки
 def task_29(matrix):
+    if not matrix or not matrix[0]:
+        print("Матрица пустая!")
+        return matrix
+
+    if any(len(row) != len(matrix[0]) for row in matrix):
+        print("Строки матрицы должны иметь одинаковую длину.")
+        return matrix
     result = [row[:] for row in matrix]
     total = sum(matrix[0])
 
