@@ -160,6 +160,14 @@ def task_29(matrix):
 
     return result
 
+# Информация о массиве
+def show_matrix_info(matrix):
+    rows = len(matrix)
+    cols = len(matrix[0])
+
+    print("Количество строк:", rows)
+    print("Количество столбцов:", cols)
+    print("Всего элементов:", rows * cols)
 
 # Меню функций
 def functions_menu(matrix):
@@ -170,6 +178,7 @@ def functions_menu(matrix):
         print("c. Сортировка столбцов")
         print("d. Удаление столбца с максимальным элементом")
         print("e. Замена элементов суммой первой строки")
+        print("f. Информация о массиве")
         print("0. Назад")
 
         choice = input("Выберите функцию: ").lower()
@@ -196,6 +205,9 @@ def functions_menu(matrix):
             matrix = task_29(matrix)
             print("Результат:")
             print_matrix(matrix)
+
+        elif choice == "f":
+            show_matrix_info(matrix)
 
         elif choice == "0":
             return matrix
